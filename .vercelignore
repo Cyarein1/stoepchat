@@ -1,0 +1,6 @@
+# Never upload secrets or local work. Settings are entered in Vercel instead.
+.env*
+.claude
+.next
+node_modules
+supabase/.temp

@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-sun: var(--sun);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-figtree);
+  --font-heading: var(--font-gabarito);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Signwriter's colours: a strong blue, a sunny yellow, and near-black ink.
+     Yellow means "this needs you", so it is used for nothing else in the
+     dashboard. Ink on yellow and white on blue both pass WCAG AA. */
+  --sun: #ffd12e;
+  --canvas: #f3f5fe;
+  --background: #ffffff;
+  --foreground: #121a38;
+  --card: #ffffff;
+  --card-foreground: #121a38;
+  --popover: #ffffff;
+  --popover-foreground: #121a38;
+  --primary: #1f49d6;
+  --primary-foreground: #ffffff;
+  --secondary: #e6ebfd;
+  --secondary-foreground: #16329a;
+  --muted: #eef1fc;
+  --muted-foreground: #566080;
+  --accent: #e6ebfd;
+  --accent-foreground: #16329a;
+  --destructive: #c02617;
+  --border: #dbe1f4;
+  --input: #8d97b8;
+  --ring: #1f49d6;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1, h2, h3 {
+    @apply font-heading;
+  }
+}

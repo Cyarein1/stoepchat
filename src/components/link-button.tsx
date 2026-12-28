@@ -1,0 +1,12 @@
+import type { VariantProps } from "class-variance-authority";
+import Link from "next/link";
+import type { ComponentProps } from "react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+type Props = ComponentProps<typeof Link> & VariantProps<typeof buttonVariants>;
+
+/** A link that looks like a button. cn() settles clashing classes such as borders. */
+export function LinkButton({ variant, size, className, ...props }: Props) {
+  return <Link className={cn(buttonVariants({ variant, size }), className)} {...props} />;
+}
