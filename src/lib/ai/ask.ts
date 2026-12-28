@@ -4,7 +4,7 @@ import type { ChatTurn } from "@/lib/language/follow-up";
 import type { Database } from "@/lib/supabase/database.types";
 import { answerQuestion, type BotReply } from "./answer";
 import { findInformation } from "./information";
-import { generateAnswer, generateFollowUp, generateTranslation } from "./openai";
+import { generateAnswer, generateFollowUp, generateSort, generateTranslation } from "./openai";
 
 /** Asks a business's bot, with the real search and model. Used by every chat. */
 export function askBot(
@@ -21,6 +21,7 @@ export function askBot(
       generate: generateAnswer,
       translate: generateTranslation,
       connect: generateFollowUp,
+      sort: generateSort,
     },
   );
 }

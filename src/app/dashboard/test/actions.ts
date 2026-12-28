@@ -12,6 +12,7 @@ const questionSchema = z.string().trim().min(1).max(500);
 
 export type PreviewReply =
   | { kind: "answer"; text: string; sourceTitles: string[] }
+  | { kind: "aside"; text: string }
   | Extract<BotReply, { kind: "handover" }>
   | { kind: "error"; message: string };
 
@@ -36,6 +37,7 @@ export async function askPreview(input: string, earlierInput: ChatTurn[]): Promi
   try {
     const reply = await askBot(db, business, question.data, earlier.data ?? []);
     if (reply.kind === "handover") return reply;
+    if (reply.kind === "aside") return { kind: "aside", text: reply.text };
     // Chunk ids stay on the server; the browser only needs the titles.
     return { kind: "answer", text: reply.text, sourceTitles: reply.sourceTitles };
   } catch (error) {

@@ -8,7 +8,7 @@ import { isFinal, isTemporary } from "@/lib/whatsapp/errors";
 import { readWebhook } from "@/lib/whatsapp/payload";
 import { MAX_LENGTH, respond, type Chat, type RespondDependencies } from "@/lib/whatsapp/respond";
 import { isSignedByMeta } from "@/lib/whatsapp/signature";
-import { findSmallTalk } from "@/lib/whatsapp/small-talk";
+import { asideReply } from "@/lib/chat/small-talk-replies";
 import * as wording from "@/lib/whatsapp/wording";
 
 describe("isSignedByMeta", () => {
@@ -85,16 +85,6 @@ describe("readWebhook", () => {
   });
 });
 
-describe("findSmallTalk", () => {
-  it.each(["Hi", "hello!", "Good morning", "Hi there 👋", "Sawubona", "Hello, how are you?", "Hi good morning", "?"])(
-    "greeting: %s", (message) => expect(findSmallTalk(message)).toBe("greeting"));
-  it.each(["Thanks", "Thank you so much!", "ok thanks", "Dankie", "Ngiyabonga", "thanks bye"])(
-    "thanks: %s", (message) => expect(findSmallTalk(message)).toBe("thanks"));
-  it.each(["ok", "Cool", "👍", "...", "ok great"])("nothing: %s", (message) => expect(findSmallTalk(message)).toBe("nothing"));
-  it.each(["Hi, how much is a wash?", "Morning wash price", "ok but are you open?", "Are you open on Good Friday?", "yes", "Thanks but I want a refund", "price"])(
-    "a question: %s", (message) => expect(findSmallTalk(message)).toBeNull());
-});
-
 function setUp(chat: Partial<Chat> = {}) {
   const said: string[] = [];
   const heard: string[] = [];
@@ -107,7 +97,7 @@ function setUp(chat: Partial<Chat> = {}) {
     // The real rules for what must go to a person. Only search and model are fake.
     answer: vi.fn((question: string) => answerQuestion({ businessName: "Shine", question }, {
       retrieve: async () => [{ id: "c1", title: "Prices", content: "A wash is R120." }],
-      generate, translate: async () => null, connect: async () => null,
+      generate, translate: async () => null, connect: async () => null, sort: async () => null,
     })),
     onAnswerError: vi.fn(),
   } satisfies RespondDependencies;
@@ -144,7 +134,7 @@ describe("respond", () => {
   });
 
   it("does not send small talk to the owner or the model", async () => {
-    for (const [message, reply] of [["Hello", ENGLISH.helloAgain], ["Thanks!", ENGLISH.youAreWelcome], ["ok", undefined]] as const) {
+    for (const [message, reply] of [["Hello", ENGLISH.helloAgain], ["Thanks!", "You're welcome!"], ["How are you?", asideReply("how_are_you", "Shine", false)], ["ok", undefined]] as const) {
       const { deps, said, send } = setUp();
       expect(await send(message)).toBeNull();
       expect(said[0]).toBe(reply);

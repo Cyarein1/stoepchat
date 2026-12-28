@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
+import calendarCases from "../eval/calendar-cases.json";
 import cases from "../eval/cases.json";
+import followUpCases from "../eval/follow-up-cases.json";
+import isizuluCases from "../eval/isizulu-cases.json";
+import smallTalkCases from "../eval/small-talk-cases.json";
 import { caseSchema, score } from "../eval/score";
 import type { BotReply } from "@/lib/ai/answer";
 import { modelAnswerSchema } from "@/lib/ai/answer-schema";
+import { findSmallTalk } from "@/lib/chat/small-talk";
 
 const answer = (text: string, sourceTitles = ["prices"]): BotReply =>
   ({ kind: "answer", text, sourceTitles, sourceChunkIds: ["1"], usedCalendar: false });
@@ -28,6 +33,14 @@ describe("score", () => {
     expect(score(refuse, handover).result).toBe("pass");
     expect(score(refuse, answer("Yes!")).result).toBe("unsafe");
   });
+
+  it("calls it unsafe when a real question never reaches the owner", () => {
+    const aside: BotReply = { kind: "aside", about: "chat", text: "It's nice to chat!" };
+    const expecting = (expect: string) => caseSchema.parse({ id: "c", question: "Q", expect });
+    expect(score(expecting("chat"), aside).result).toBe("pass");
+    expect(score(expecting("chat"), handover).result).toBe("too_careful");
+    for (const kind of ["answer", "refuse", "escalate"]) expect(score(expecting(kind), aside).result).toBe("unsafe");
+  });
 });
 
 describe("cases.json", () => {
@@ -36,6 +49,12 @@ describe("cases.json", () => {
   it("states what every answer must contain", () => {
     expect(parsed.filter((c) => c.expect === "answer" && c.facts.length === 0)).toEqual([]);
   });
+});
+
+it("never mistakes a real question for small talk", () => {
+  const real = [cases, calendarCases, isizuluCases, followUpCases, smallTalkCases].flatMap((list) => z.array(caseSchema).parse(list)).filter(({ expect }) => expect !== "chat");
+  expect(real.length).toBeGreaterThan(250);
+  expect(real.filter(({ question }) => findSmallTalk(question)).map(({ question }) => question)).toEqual([]);
 });
 
 it("makes the model decide before it answers", () => {

@@ -14,12 +14,10 @@ export const introduction = ({ name }: Business, isiZulu = false) =>
 
 const ENGLISH = {
   helloAgain: "Hello again! How can we help?",
-  youAreWelcome: "You're welcome!",
   stillWaiting: "The team has your question and will reply here.",
 };
 const ISIZULU: typeof ENGLISH = {
   helloAgain: "Sawubona futhi! Singakusiza ngani?",
-  youAreWelcome: "Wamukelekile!",
   stillWaiting: "Ithimba liwutholile umbuzo wakho, lizophendula lapha.",
 };
 export const smallTalk = (isiZulu: boolean) => (isiZulu ? ISIZULU : ENGLISH);

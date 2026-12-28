@@ -36,7 +36,7 @@ const canFixWithAnswer = new Set<HandoverReason>([
 /** What a customer would have seen of a turn. */
 function said({ question, reply }: Turn): ChatTurn[] {
   if (!reply || reply.kind === "error") return [];
-  const text = reply.kind === "answer" ? reply.text : handoverMessage(reply.language);
+  const text = reply.kind === "handover" ? handoverMessage(reply.language) : reply.text;
   return [{ from: "customer", text: question }, { from: "business", text }];
 }
 
@@ -108,6 +108,16 @@ function fixLink(source: string): string {
 function Reply({ question, reply }: { question: string; reply: PreviewReply }) {
   if (reply.kind === "error") {
     return <p role="alert" className="text-sm text-destructive">{reply.message}</p>;
+  }
+  if (reply.kind === "aside") {
+    return (
+      <div className="space-y-1">
+        <ChatBubble>{reply.text}</ChatBubble>
+        <p className="text-sm text-pretty text-muted-foreground">
+          Only you see this: your bot deals with small talk and unrelated messages itself. They don&apos;t come to you.
+        </p>
+      </div>
+    );
   }
   if (reply.kind === "answer") {
     return (

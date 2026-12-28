@@ -12,7 +12,7 @@ function chat({ chunks = [source], model }: { chunks?: (typeof source)[]; model?
     answer: (question: string) =>
       answerQuestion(
         { businessName: "Salon", question },
-        { retrieve: async () => chunks, generate: async () => model, translate: async () => ({ language: "english", translation: "" }), connect: async () => null },
+        { retrieve: async () => chunks, generate: async () => model, translate: async () => ({ language: "english", translation: "" }), connect: async () => null, sort: async () => null },
       ),
     saveMessage: vi.fn(async (role: string) => void calls.push(`save ${role}`)),
     escalate: vi.fn(async (reason: string) => (calls.push(`escalate ${reason}`), "esc-1")),

@@ -23,6 +23,7 @@ Please use made-up details. Ask it:
 - **Set-up from what the owner already has.** They add a website, documents, photos or text. The app turns these into
   facts, asks about contradictions, and shows everything for approval before a customer can see it.
 - **Answers with a source.** If the approved information doesn't cover the question, the bot says so and asks the owner.
+- **Small talk stays with the bot.** "How are you?" and unrelated questions get a friendly reply and don't bother the owner.
 - **Handover.** The owner gets an email and a suggested reply, and approves, edits or rejects it.
 - **Calendar.** Closed, fully booked and changed days, with South African public holidays.
 - **WhatsApp and website chat**, in English and isiZulu, with the same rules.
@@ -97,7 +98,10 @@ effort `low`:
 and there is only one demo business. The three unsafe replies contain nothing false, but the marks were left as they
 are. See [what the numbers mean](docs/evaluation.md) and [every question and reply](eval/results.md).
 
-There are also 810 unit tests and 121 tests inside the database.
+Small talk such as "How are you?" was measured separately, a day later. The bot dealt with all 102 such messages itself,
+and kept no real question from the owner.
+
+There are also 866 unit tests and 121 tests inside the database.
 
 ## How AI was used to build it
 

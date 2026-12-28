@@ -73,7 +73,7 @@ describe("answering a follow-up", () => {
     ({ answer: "A wash takes 30 minutes.", source_chunk_ids: ["S1"], needs_human: false, reason: null }));
   const ask = (question: string, meaning: string, model = generate) => {
     const retrieve = vi.fn(async () => chunks);
-    return { retrieve, reply: answerQuestion({ businessName: "Shine", question, earlier }, { retrieve, generate: model, translate, connect: rewrite(meaning) }) };
+    return { retrieve, reply: answerQuestion({ businessName: "Shine", question, earlier }, { retrieve, generate: model, translate, connect: rewrite(meaning), sort: async () => null }) };
   };
 
   it("searches with the complete question, and never shows the chat to the answering model", async () => {

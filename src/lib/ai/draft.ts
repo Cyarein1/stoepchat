@@ -39,7 +39,7 @@ export type Suggestion = {
 /** A draft in the customer's own language, and what it says in English. */
 export async function suggestReply(
   { businessName, question, earlier = [] }: { businessName: string; question: string; earlier?: ChatTurn[] },
-  deps: AnswerDependencies,
+  deps: Omit<AnswerDependencies, "sort">,
 ): Promise<Suggestion> {
   const understood = await understandInChat(question, earlier, deps);
   // Without a trusted translation a draft would be about something else.
@@ -58,7 +58,7 @@ export async function suggestReply(
 /** A suggested reply in English, or null when there is nothing to base one on. */
 export async function draftReply(
   { businessName, question }: { businessName: string; question: string },
-  { retrieve, generate }: Omit<AnswerDependencies, "translate" | "connect">,
+  { retrieve, generate }: Pick<AnswerDependencies, "retrieve" | "generate">,
 ): Promise<string | null> {
   const sources = await retrieve(question);
   if (sources.length === 0) return null;

@@ -6,6 +6,7 @@ import { modelAnswerSchema } from "./answer-schema";
 import { extractSchema } from "@/lib/setup/extract";
 import { organiseSchema } from "@/lib/setup/organise";
 import { draftSchema } from "./draft";
+import { sortSchema } from "./sort";
 import { followUpSchema } from "@/lib/language/follow-up";
 import { translationSchema } from "@/lib/language/translate";
 
@@ -46,6 +47,9 @@ export const generateTranslation = (systemPrompt: string, userMessage: string) =
 
 export const generateFollowUp = (systemPrompt: string, userMessage: string) =>
   generateJson("follow_up", followUpSchema, systemPrompt, userMessage);
+
+export const generateSort = (systemPrompt: string, userMessage: string) =>
+  generateJson("sorted_message", sortSchema, systemPrompt, userMessage);
 
 /** Set-up reads long texts while the owner waits, so it gets more room than a chat. */
 const SETUP = { maxTokens: 12_000, timeout: 90_000 };

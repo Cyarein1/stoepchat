@@ -84,7 +84,7 @@ Write a Postgres function `match_chunks(business_id, query_embedding, match_coun
 ### Grounding
 
 1. Embed the customer question and retrieve the top chunks for this business only with `match_chunks`.
-2. If no chunk is above the similarity threshold (0.2 by default, set by an environment variable; docs/decisions.md says why), do not call the chat model to answer. Escalate instead.
+2. If no chunk is above the similarity threshold (0.2 by default, set by an environment variable; docs/decisions.md says why), do not call the chat model to answer. Escalate instead, unless it is small talk or unrelated (see below).
 3. Otherwise, send the chunks to the model with strict instructions: answer only from the provided context, keep answers short and friendly, and if the context does not contain the answer, return `needs_human: true`.
 4. The model must return structured output, validated with Zod:
 
@@ -113,6 +113,10 @@ On escalation:
 3. Email the owner a short summary with a one-tap link to the escalation.
 4. When the owner approves or edits, email the reply to the customer and add it to the conversation as an `owner` message.
 5. After 24 hours with no action, mark it `expired` and email the customer: "The team will contact you during business hours."
+
+### Small talk and unrelated messages (agreed 28 December 2026)
+
+The owner only gets messages that matter. "How are you?" and the like match fixed rules (`src/lib/chat/small-talk.ts`). When the bot has no answer, the model sorts the message first (`src/lib/ai/sort.ts`): small talk, unrelated, or for the team. It only picks a kind. The replies are fixed text in code. When unsure, or when anything fails, the owner gets it. Money, complaints and requests for a person are never sorted.
 
 ### Prompt injection and safety
 

@@ -34,6 +34,11 @@ export async function replyToCustomer(
     await saveMessage("bot", reply.text, reply);
     return { kind: "answer", text: reply.text, sourceTitles: reply.sourceTitles };
   }
+  // Saved for the chat history, but without a source it does not count as a question answered.
+  if (reply.kind === "aside") {
+    await saveMessage("bot", reply.text);
+    return { kind: "answer", text: reply.text, sourceTitles: [] };
+  }
   // Queue it before promising anything: if this fails, the customer sees an
   // error and can try again, instead of waiting for a reply that never comes.
   const escalationId = await escalate(reply.reason, question);

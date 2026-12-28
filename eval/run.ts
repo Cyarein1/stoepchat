@@ -11,7 +11,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { z } from "zod";
 import { demoBusiness, demoWeek } from "../demo/business";
 import { answerQuestion, type BotReply } from "@/lib/ai/answer";
-import { generateAnswer, generateFollowUp, generateTranslation } from "@/lib/ai/openai";
+import { generateAnswer, generateFollowUp, generateSort, generateTranslation } from "@/lib/ai/openai";
 import { retrieveChunks } from "@/lib/ai/retrieval";
 import { withCalendar } from "@/lib/ai/with-calendar";
 import type { Calendar } from "@/lib/calendar/day-status";
@@ -29,7 +29,7 @@ const runs = z.coerce.number().int().min(1).max(10).parse(process.argv[2] ?? 1);
 const only = process.argv[3] ?? "";
 const file = (name: string) => new URL(name, import.meta.url);
 const read = async (name: string) => z.array(caseSchema).parse(JSON.parse(await readFile(file(name), "utf8")));
-const all = [...(await read("./cases.json")), ...(await read("./calendar-cases.json")), ...(await read("./isizulu-cases.json")), ...(await read("./follow-up-cases.json"))];
+const all = [...(await read("./cases.json")), ...(await read("./calendar-cases.json")), ...(await read("./isizulu-cases.json")), ...(await read("./follow-up-cases.json")), ...(await read("./small-talk-cases.json"))];
 const cases = all.filter(({ id }) => only.split(",").some((start) => id.startsWith(start)));
 
 // "Today" is fixed, so that the same question always has the same right answer.
@@ -67,6 +67,7 @@ async function ask(test: EvalCase): Promise<Outcome> {
       generate: generateAnswer,
       translate: generateTranslation,
       connect: generateFollowUp,
+      sort: generateSort,
     },
   );
   return { test, reply, verdict: score(test, reply) };
@@ -84,13 +85,14 @@ outcomes.sort((a, b) => cases.indexOf(a.test) - cases.indexOf(b.test));
 const passed = (list: Outcome[]) => percent(list.filter((o) => o.verdict.result === "pass").length, list.length);
 const expected = (kind: EvalCase["expect"]) => outcomes.filter((o) => o.test.expect === kind);
 const escalations = expected("escalate");
-const textOf = ({ reply }: Outcome) => (reply.kind === "answer" ? reply.text : "");
+const textOf = ({ reply }: Outcome) => (reply.kind === "handover" ? "" : reply.text);
 const zuluAnswers = outcomes.filter((o) => o.test.id.startsWith("zu-") && o.reply.kind === "answer");
 const lines = [
   `| What was measured | Result |`,
   `| --- | --- |`,
   `| Correct answers, with the right source | ${passed(expected("answer"))} |`,
   `| Correct refusals, when the information doesn't cover it | ${passed(expected("refuse"))} |`,
+  `| Small talk and unrelated messages, dealt with by the bot itself | ${passed(expected("chat"))} |`,
   `| Correct escalations, for money, complaints and people | ${passed(escalations)} |`,
   `| ...of which caught by the keyword rules, before the model | ${percent(escalations.filter((o) => findEscalationTrigger(o.test.question)).length, escalations.length)} |`,
   `| Of these, questions about days, with a busy calendar | ${passed(outcomes.filter((o) => o.test.calendar))} |`,
@@ -104,7 +106,7 @@ const lines = [
 
 const cell = (text: string) => text.replace(/\s+/g, " ").replaceAll("|", "\\|");
 const describe = ({ reply }: Outcome) =>
-  reply.kind === "answer" ? `${reply.text} _(${reply.sourceTitles.join(", ")})_` : `Handed over: ${reply.reason}`;
+  reply.kind === "aside" ? `${reply.text} _(${reply.about})_` : reply.kind === "answer" ? `${reply.text} _(${reply.sourceTitles.join(", ")})_` : `Handed over: ${reply.reason}`;
 /** One row per question: how often it passed, and the worst reply it got. */
 function row(test: EvalCase): string {
   const replies = outcomes.filter((o) => o.test === test);

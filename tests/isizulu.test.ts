@@ -8,7 +8,7 @@ import { findEscalationTrigger } from "@/lib/escalation/rules";
 import { looksIsiZulu, mayNotBeEnglish } from "@/lib/language/detect";
 import { saysTheSame, understoodCorrectly } from "@/lib/language/same-facts";
 import { inLanguage, TO_ENGLISH_PROMPT, TO_ISIZULU_PROMPT, understand } from "@/lib/language/translate";
-import { findSmallTalk } from "@/lib/whatsapp/small-talk";
+import { findSmallTalk } from "@/lib/chat/small-talk";
 import { introduction, smallTalk } from "@/lib/whatsapp/wording";
 
 const read = (name: string): { id: string; question: string; expect: string }[] =>
@@ -91,7 +91,7 @@ describe("answering in isiZulu", () => {
     const retrieve = vi.fn(async () => chunks);
     const generate = vi.fn(async () => ({ answer, source_chunk_ids: ["S1"], needs_human: false, reason: null }));
     const translate = translator(list);
-    return { retrieve, generate, translate, reply: answerQuestion({ businessName: business, question }, { retrieve, generate, translate, connect }) };
+    return { retrieve, generate, translate, reply: answerQuestion({ businessName: business, question }, { retrieve, generate, translate, connect, sort: async () => null }) };
   };
   const question = "Kubiza malini ukuwasha?";
   const understood = { [question]: { language: "isizulu", translation: "How much is a wash?" } };
@@ -186,5 +186,5 @@ it("has its fixed messages in isiZulu", () => {
   expect(handoverMessage("isizulu")).toBe(HANDOVER_MESSAGE_ISIZULU);
   expect(looksIsiZulu(HANDOVER_MESSAGE_ISIZULU)).toBe(true);
   expect(smallTalk(true)).not.toEqual(smallTalk(false));
-  expect(findSmallTalk("Sanibonani, ninjani?")).toBe("greeting");
+  expect(findSmallTalk("Sanibonani, ninjani?")).toBe("how_are_you");
 });

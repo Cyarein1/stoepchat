@@ -1,8 +1,9 @@
 import type { BotReply } from "@/lib/ai/answer";
 import { replyToCustomer, type ChatDependencies, type MessageSources } from "@/lib/chat/reply";
+import { findSmallTalk, greetsInIsiZulu } from "@/lib/chat/small-talk";
+import { asideReply } from "@/lib/chat/small-talk-replies";
 import { findEscalationTrigger } from "@/lib/escalation/rules";
 import { looksIsiZulu } from "@/lib/language/detect";
-import { findSmallTalk } from "./small-talk";
 import * as wording from "./wording";
 
 /** Longer messages are usually a story, and a person should read those. */
@@ -33,9 +34,6 @@ export type RespondDependencies = Omit<ChatDependencies, "saveMessage"> & {
 /** What people send when asked to "send any message". Only means that when late. */
 const KEEP_OPEN = /^\W*(?:yes|yebo|ja|ya|yep|please|hello|still (?:waiting|here|need (?:it|help)))(?: please)?\W*$/i;
 
-/** A greeting alone says little, but it does say which language to greet back in. */
-const IN_ISIZULU = /\b(?:sawubona|sanibonani|sanbonani|unjani|ninjani|yebo|siyabonga)\b/i;
-
 /**
  * Decides what to do with everything a customer sent in the last few seconds.
  * Returns the id of a new question for the owner, if there is one.
@@ -44,7 +42,7 @@ export async function respond(messages: Message[], chat: Chat, deps: RespondDepe
   const text = messages.map(({ body }) => body).filter(Boolean).join("\n");
   const hasUnreadable = messages.some(({ isText }) => !isText);
   const { business, isNew, state } = chat;
-  const isiZulu = looksIsiZulu(text) || IN_ISIZULU.test(text);
+  const isiZulu = looksIsiZulu(text) || greetsInIsiZulu(text);
   const phrases = wording.smallTalk(isiZulu);
   const heard = [text, hasUnreadable && wording.NOT_READABLE].filter(Boolean).join("\n");
 
@@ -71,7 +69,8 @@ export async function respond(messages: Message[], chat: Chat, deps: RespondDepe
     await deps.hear(heard);
     if (isNew) await deps.say(wording.welcome(business, isiZulu));
     else if (smallTalk === "greeting") await deps.say(state === "waiting" ? phrases.stillWaiting : phrases.helloAgain);
-    else if (smallTalk === "thanks") await deps.say(phrases.youAreWelcome);
+    // "Ok" needs no reply on WhatsApp, where a chat never ends.
+    else if (smallTalk !== "nothing") await deps.say(asideReply(smallTalk, business.name, isiZulu));
     return null;
   }
 

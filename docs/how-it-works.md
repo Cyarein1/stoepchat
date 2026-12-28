@@ -10,12 +10,16 @@ The path of a question, a handover, a review request and a set-up through the co
 
 How a question is answered (`src/lib/ai/`):
 
+0. `chat/small-talk.ts` answers "hi", "how are you" and "are you a bot?" with a fixed reply. Nothing below runs.
 1. `escalation/rules.ts` checks for money, complaints or a request for a person. If one
    matches, hand over. Nothing below runs.
 2. `retrieval.ts` embeds the question and asks Postgres for the closest approved chunks.
    If nothing is close enough, stop and hand over. The chat model is never called.
 3. `openai.ts` sends the chunks and question to the chat model and asks for JSON.
 4. `answer-schema.ts` checks that JSON. Any problem means hand over to a person.
+
+5. Before a question without an answer goes to the owner, `sort.ts` asks the model if it is small talk or has nothing
+   to do with the business. If so, the customer gets a fixed reply. When in doubt, the owner gets the question.
 
 A follow-up such as "and how long does that take?" is first rewritten as a complete question, using the
 last few messages (`src/lib/language/follow-up.ts`). Steps 1 to 4 then work on that question.

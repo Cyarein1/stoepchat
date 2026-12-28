@@ -4,3 +4,6 @@
 .next
 node_modules
 supabase/.temp
+
+# Notes and guides. The app does not need them.
+/docs

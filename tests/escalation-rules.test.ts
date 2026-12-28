@@ -38,7 +38,7 @@ describe("findEscalationTrigger", () => {
 
   it.each([
     "Can I speak to a person?", "let me talk to someone", "I want to speak to the manager",
-    "is this a real person?", "human please", "Please call me", "can i chat with the owner",
+    "I want a real person", "human please", "Please call me", "can i chat with the owner",
   ])("respects a request for a person: %s", (question) => {
     expect(findEscalationTrigger(question)).toBe("person");
   });
@@ -70,7 +70,7 @@ describe("answerQuestion with a sensitive question", () => {
     const retrieve = vi.fn();
     const generate = vi.fn();
     const translate = vi.fn();
-    const reply = await answerQuestion({ businessName: "Salon", question }, { retrieve, generate, translate, connect: vi.fn() });
+    const reply = await answerQuestion({ businessName: "Salon", question }, { retrieve, generate, translate, connect: vi.fn(), sort: vi.fn() });
     expect(reply).toEqual({ kind: "handover", reason });
     expect(retrieve).not.toHaveBeenCalled();
     expect(generate).not.toHaveBeenCalled();

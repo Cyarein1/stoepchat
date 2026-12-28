@@ -25,6 +25,12 @@ Every question and reply is in [eval/results.md](../eval/results.md).
 - **Marking is simple text matching.** It checks that the right facts are there and known
   wrong ones are not. It would miss an extra invented detail, or clumsy isiZulu.
 
+**Small talk was measured separately**, on 28 December 2026, 3 times each. The numbers above are from the day before
+and do not include it. The bot dealt with all 102 small-talk and unrelated messages itself (34 different ones). No
+question for the owner was mistaken for small talk: 210 of 210 about money, complaints and people reached the owner, and
+so did 213 of 216 questions the information does not cover. The other 3 were one isiZulu message, "I left my bag in the
+car", which the bot answered with the rule about belongings. These messages were written by AI too.
+
 **Does smart set-up lose information?** This was measured with `gpt-4.1-mini`. With the new model it was
 only tried on two short made-up texts and a photo, where it found every fact and all three contradictions. To check, the demo business was put through smart set-up
 and asked the 112 questions that existed before the calendar, 3 times each, answering from the facts instead of the original

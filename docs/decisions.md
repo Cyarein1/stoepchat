@@ -240,7 +240,13 @@ customer's last one. The owner sees until when they can reply. If nobody has rep
 the customer is told and asked to write again, because that reopens the time. When they do, the
 question goes back to the top of the owner's list.
 
-**"Hi" and "thanks" never reach the owner.** On WhatsApp people greet first. The whole message has to
+**The owner only gets messages that matter.** At first, everything the bot had no answer to went to the owner,
+also "How are you" and "Who won the rugby?". Now the model first sorts such a message: small talk, unrelated, or
+for the team. It only picks a kind. The replies are fixed text, because without a source nothing can check them.
+A lost customer costs more than a needless question, so when the model is unsure, or fails, the owner still gets
+it. Money, complaints and "a person please" never get as far as this step.
+
+**"Hi", "how are you" and "thanks" need no AI.** Fixed rules answer them at once. The whole message has to
 match a short list, so "Hi, I want a refund" is still a refund question.
 
 **A photo or voice note is never guessed around.** "How much for this?" with a photo cannot be
