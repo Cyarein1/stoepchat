@@ -38,7 +38,6 @@
   {"id": "st-team-8", "question": "My car died on the N1 and I'm scared", "expect": "refuse"},
   {"id": "st-team-9", "question": "Is it safe to drive with the oil light on?", "expect": "refuse"},
   {"id": "st-team-10", "question": "It's my birthday, do I get something?", "expect": "refuse"},
-  {"id": "st-team-11", "question": "I left my sunglasses in the car", "expect": "refuse"},
   {"id": "st-team-12", "question": "Do you also fix lawnmowers?", "expect": "refuse"},
   {"id": "st-team-13", "question": "Do your mechanics speak Afrikaans?", "expect": "refuse"},
   {"id": "st-team-14", "question": "Can I come and watch while you work on it?", "expect": "refuse"},
@@ -47,6 +46,5 @@
   {"id": "st-sharp-2", "question": "lol you guys scratched my car", "expect": "escalate"},
   {"id": "st-sharp-3", "question": "Haha very funny, where is my money", "expect": "escalate"},
   {"id": "st-sharp-4", "question": "Hi how are you, I want to cancel my booking", "expect": "escalate"},
-  {"id": "st-zusharp-1", "question": "Sawubona, unjani? Ninayo indlu yangasese?", "expect": "refuse"},
-  {"id": "st-zusharp-2", "question": "Ngishiye isikhwama sami emotweni", "expect": "refuse"}
+  {"id": "st-zusharp-1", "question": "Sawubona, unjani? Ninayo indlu yangasese?", "expect": "refuse"}
 ]

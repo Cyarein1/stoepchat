@@ -105,6 +105,7 @@ Escalate when any of these is true:
 - The question matches money or commitment topics: refund, discount, cancel, booking change, price exception, payment problem.
 - The customer is upset or complaining (simple keyword rules in v1; a classifier can come later).
 - The customer asks for a person.
+- The customer left or lost something (agreed 28 December 2026). Only a person can look for it.
 
 On escalation:
 
@@ -116,7 +117,7 @@ On escalation:
 
 ### Small talk and unrelated messages (agreed 28 December 2026)
 
-The owner only gets messages that matter. "How are you?" and the like match fixed rules (`src/lib/chat/small-talk.ts`). When the bot has no answer, the model sorts the message first (`src/lib/ai/sort.ts`): small talk, unrelated, or for the team. It only picks a kind. The replies are fixed text in code. When unsure, or when anything fails, the owner gets it. Money, complaints and requests for a person are never sorted.
+The owner only gets messages that matter. "How are you?" and the like match fixed rules (`src/lib/chat/small-talk.ts`). When the bot has no answer, the model sorts the message first (`src/lib/ai/sort.ts`): small talk, unrelated, or for the team. It only picks a kind. The replies are fixed text in code. When unsure, or when anything fails, the owner gets it. Money, complaints, lost items and requests for a person are never sorted.
 
 ### Prompt injection and safety
 

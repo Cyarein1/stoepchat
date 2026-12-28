@@ -31,6 +31,10 @@ question for the owner was mistaken for small talk: 210 of 210 about money, comp
 so did 213 of 216 questions the information does not cover. The other 3 were one isiZulu message, "I left my bag in the
 car", which the bot answered with the rule about belongings. These messages were written by AI too.
 
+**That was then fixed with a rule for lost items**, and measured on 24 messages about them, twice each. All 48 reached
+the owner, and all 8 questions about the rule itself were still answered. In the first try 2 of 15 isiZulu and English
+messages still got the rule as an answer, so the rule was extended. 9 of the 24 were written after that.
+
 **Does smart set-up lose information?** This was measured with `gpt-4.1-mini`. With the new model it was
 only tried on two short made-up texts and a photo, where it found every fact and all three contradictions. To check, the demo business was put through smart set-up
 and asked the 112 questions that existed before the calendar, 3 times each, answering from the facts instead of the original

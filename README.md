@@ -101,7 +101,7 @@ are. See [what the numbers mean](docs/evaluation.md) and [every question and rep
 Small talk such as "How are you?" was measured separately, a day later. The bot dealt with all 102 such messages itself,
 and kept no real question from the owner.
 
-There are also 866 unit tests and 121 tests inside the database.
+There are also 923 unit tests and 121 tests inside the database.
 
 ## How AI was used to build it
 

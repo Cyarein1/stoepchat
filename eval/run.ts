@@ -29,7 +29,7 @@ const runs = z.coerce.number().int().min(1).max(10).parse(process.argv[2] ?? 1);
 const only = process.argv[3] ?? "";
 const file = (name: string) => new URL(name, import.meta.url);
 const read = async (name: string) => z.array(caseSchema).parse(JSON.parse(await readFile(file(name), "utf8")));
-const all = [...(await read("./cases.json")), ...(await read("./calendar-cases.json")), ...(await read("./isizulu-cases.json")), ...(await read("./follow-up-cases.json")), ...(await read("./small-talk-cases.json"))];
+const all = [...(await read("./cases.json")), ...(await read("./calendar-cases.json")), ...(await read("./isizulu-cases.json")), ...(await read("./follow-up-cases.json")), ...(await read("./small-talk-cases.json")), ...(await read("./lost-item-cases.json"))];
 const cases = all.filter(({ id }) => only.split(",").some((start) => id.startsWith(start)));
 
 // "Today" is fixed, so that the same question always has the same right answer.

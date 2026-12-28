@@ -3,6 +3,7 @@ import { contradictsCalendar } from "@/lib/calendar/check";
 import { understandInChat, type ChatTurn } from "@/lib/language/follow-up";
 import { inLanguage } from "@/lib/language/translate";
 import { findUnsupportedAmounts } from "./amounts";
+import { findEscalationTrigger } from "@/lib/escalation/rules";
 import type { AnswerDependencies } from "./answer";
 import { buildUserMessage } from "./prompt";
 
@@ -46,7 +47,9 @@ export async function suggestReply(
   if (!understood) return { suggested_reply: null, suggested_reply_english: null, question_english: null };
 
   const { language, english } = understood;
-  const draft = await draftReply({ businessName, question: english }, deps);
+  // The information cannot say if the bag was found, only that lost things are not the business's fault.
+  const isLostItem = [question, english].some((text) => findEscalationTrigger(text) === "lost_item");
+  const draft = isLostItem ? null : await draftReply({ businessName, question: english }, deps);
   const reply = draft && (await inLanguage(language, draft, deps.translate));
   return {
     suggested_reply: reply,

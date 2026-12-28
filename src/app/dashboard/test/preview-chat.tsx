@@ -24,6 +24,7 @@ const handoverNotes: Record<HandoverReason, string> = {
   money: "Questions about refunds, discounts, payments or changing a booking always come to you.",
   complaint: "This customer sounds unhappy, so it comes to you.",
   person: "The customer asked for a person, so it comes to you.",
+  lost_item: "The customer left or lost something, so it comes to you. Only you can look for it.",
   long_message: "Long messages come to you, so nothing in them is missed.",
   unavailable: "Your bot had a technical problem, so it would pass this to you.",
 };

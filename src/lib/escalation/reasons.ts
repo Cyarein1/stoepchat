@@ -5,6 +5,7 @@ const labels: Record<HandoverReason, string> = {
   complaint: "The customer sounds unhappy",
   money: "About money or changing a booking",
   person: "The customer asked for a person",
+  lost_item: "The customer left or lost something",
   no_match: "Your information doesn't cover this",
   not_covered: "Your information doesn't cover this",
   invalid_output: "Your bot wasn't sure of its answer",

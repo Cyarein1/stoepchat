@@ -45,6 +45,28 @@ describe("isiZulu messages that must go to a person", () => {
   });
 });
 
+describe("somebody who left something behind, in isiZulu", () => {
+  it.each([
+    "Ngishiye isikhwama sami emotweni", "Ngiyishiyile ifoni yami lapho", "Sawubona, ngikhohlwe ijakhethi yami", "Ngishiye okhiye bemoto kini",
+    "Ngilahlekelwe icici lami esaluni", "Nisitholile isikhwama sami?", "Nithole ifoni yami?",
+    "Ngicabanga ukuthi ifoni yami isele emotweni", "Ngicela ningibhekele i-wallet yami emotweni",
+  ])("goes to a person: %s", (question) => expect(findEscalationTrigger(question)).toBe("lost_item"));
+
+  it.each([
+    "Ngingayishiya imoto ubusuku bonke?", "Ngishiye imoto yami kini, nivala nini?", "Ngikhohlwe ukuthi nivala nini", "Ngingazishiya izinto zami emotweni?",
+    "Ningangibhekela amabhuleki emoto yami?", "Kusele isikhathi esingakanani?",
+    "Ngilahlekelwe okhiye bemoto, ningenza abasha?",
+  ])("but not: %s", (question) => expect(findEscalationTrigger(question)).not.toBe("lost_item"));
+});
+
+it("suggests no reply about a lost item, but tells the owner what it means", async () => {
+  const generate = vi.fn();
+  const translate = translator({ "Ngishiye isikhwama sami emotweni": { language: "isizulu", translation: "I left my bag in the car" } });
+  expect(await suggestReply({ businessName: "Shine", question: "Ngishiye isikhwama sami emotweni" }, { retrieve: vi.fn(), generate, translate, connect }))
+    .toEqual({ suggested_reply: null, suggested_reply_english: null, question_english: "I left my bag in the car" });
+  expect(generate).not.toHaveBeenCalled();
+});
+
 describe("checking a translation", () => {
   it.each([
     ["Nivala nini?", "When do you open?"], // Really happened.

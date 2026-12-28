@@ -43,6 +43,26 @@ describe("findEscalationTrigger", () => {
     expect(findEscalationTrigger(question)).toBe("person");
   });
 
+  it.each([
+    "I left my bag in the car", "I think I left my sunglasses there", "Hi, I've forgotten my jacket at your salon", "my daughter left her jersey in the waiting room",
+    "I forgot my car keys", "I left something in the car", "I left it at your office", "I left my charger behind", "I left a baby seat in the boot",
+    "I lost my earring at your salon", "Do you have lost property?", "Did you find my wallet?", "Has anyone seen my phone?",
+    "My phone is still in the car, can someone check?", "My laptop is missing from my car", "I left my car's papers with you",
+    "I think my phone was left in the car", "Please check for my wallet in the car", "My jacket is still with you",
+  ])("sends somebody who left or lost something to a person: %s", (question) => {
+    expect(findEscalationTrigger(question)).toBe("lost_item");
+  });
+
+  it.each([
+    "Can I leave my things in the car?", "Is it safe to leave my laptop in the car?", "Are you responsible for things left in the car?",
+    "Can I leave my car overnight?", "I left my car with you this morning, what time do you close?", "I left my blue bakkie there, do you take cards?",
+    "How much to fix the left side mirror?", "My left indicator is broken, how much is a bulb?", "I forgot what time you close",
+    "I lost my car keys, can you cut new ones?", "I forgot my service book at home, is that a problem?", "Have you seen this fault before?",
+    "How many days are left?", "Is there any space left at your workshop?", "Did you find the fault?", "Can you check my brakes?", "Can you check if my car is ready?", "Is my car still with you?", "My oil cap is missing, do you sell them?",
+  ])("does not take this for a lost item: %s", (question) => {
+    expect(findEscalationTrigger(question)).not.toBe("lost_item");
+  });
+
   it("treats an angry refund request as a complaint, the more urgent of the two", () => {
     expect(findEscalationTrigger("Terrible service, I want a refund")).toBe("complaint");
   });
@@ -66,6 +86,7 @@ describe("answerQuestion with a sensitive question", () => {
     ["I want a refund", "money"],
     ["You ruined my hair", "complaint"],
     ["Can I speak to a person?", "person"],
+    ["I left my bag in the car", "lost_item"],
   ])("hands over '%s' without searching or calling the model", async (question, reason) => {
     const retrieve = vi.fn();
     const generate = vi.fn();

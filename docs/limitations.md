@@ -46,7 +46,7 @@
   remember a customer's car or name after that. After the first message, every answer needs one extra step,
   which takes about 1 to 2 seconds in English.
 - When two things were discussed, "it" can mean either. The bot picks the latest one and does not ask.
-- "I left my bag in the car" can get the business's rule about belongings as an answer, instead of going to the owner.
+- A lost item described in unusual words may still get the business's rule about belongings as an answer.
 - The rules for complaints and money match English and isiZulu words. Unusual wording can slip past
   them, and then the normal answer checks apply. Some harmless questions are handed over.
 - If a customer leaves no email address, the owner sees the question but cannot reply.

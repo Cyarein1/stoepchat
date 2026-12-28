@@ -38,6 +38,11 @@ predictable, can be tested, and cannot be talked out of it. They lean towards ha
 over: an unnecessary handover costs the owner a minute, a wrong promise about money costs
 trust.
 
+**"I left my bag in the car" goes to a person.** The bot used to answer it in isiZulu with "we are not responsible
+for items left inside". That is the business's own rule, with a source, so every check passed. But the customer
+was asking for help, not for the rule. The owner gets no suggested reply either, because the bot cannot know if the
+bag was found. "Can I leave my laptop in the car?" still gets the rule.
+
 **A suggested reply must name its source too.** Without that rule the model wrote polite
 filler ("let us know how we can help"), which a busy owner might send. No source now
 means no suggestion.
@@ -244,7 +249,7 @@ question goes back to the top of the owner's list.
 also "How are you" and "Who won the rugby?". Now the model first sorts such a message: small talk, unrelated, or
 for the team. It only picks a kind. The replies are fixed text, because without a source nothing can check them.
 A lost customer costs more than a needless question, so when the model is unsure, or fails, the owner still gets
-it. Money, complaints and "a person please" never get as far as this step.
+it. Money, complaints, lost items and "a person please" never get as far as this step.
 
 **"Hi", "how are you" and "thanks" need no AI.** Fixed rules answer them at once. The whole message has to
 match a short list, so "Hi, I want a refund" is still a refund question.

@@ -4,11 +4,13 @@ import calendarCases from "../eval/calendar-cases.json";
 import cases from "../eval/cases.json";
 import followUpCases from "../eval/follow-up-cases.json";
 import isizuluCases from "../eval/isizulu-cases.json";
+import lostItemCases from "../eval/lost-item-cases.json";
 import smallTalkCases from "../eval/small-talk-cases.json";
 import { caseSchema, score } from "../eval/score";
 import type { BotReply } from "@/lib/ai/answer";
 import { modelAnswerSchema } from "@/lib/ai/answer-schema";
 import { findSmallTalk } from "@/lib/chat/small-talk";
+import { findEscalationTrigger } from "@/lib/escalation/rules";
 
 const answer = (text: string, sourceTitles = ["prices"]): BotReply =>
   ({ kind: "answer", text, sourceTitles, sourceChunkIds: ["1"], usedCalendar: false });
@@ -52,9 +54,16 @@ describe("cases.json", () => {
 });
 
 it("never mistakes a real question for small talk", () => {
-  const real = [cases, calendarCases, isizuluCases, followUpCases, smallTalkCases].flatMap((list) => z.array(caseSchema).parse(list)).filter(({ expect }) => expect !== "chat");
+  const real = [cases, calendarCases, isizuluCases, followUpCases, smallTalkCases, lostItemCases].flatMap((list) => z.array(caseSchema).parse(list)).filter(({ expect }) => expect !== "chat");
   expect(real.length).toBeGreaterThan(250);
   expect(real.filter(({ question }) => findSmallTalk(question)).map(({ question }) => question)).toEqual([]);
+});
+
+it("never hands over a question the bot can answer because of the rules", () => {
+  const answerable = [cases, calendarCases, isizuluCases, followUpCases, smallTalkCases, lostItemCases]
+    .flatMap((list) => z.array(caseSchema).parse(list)).filter(({ expect }) => expect === "answer");
+  expect(answerable.length).toBeGreaterThan(100);
+  expect(answerable.filter(({ question }) => findEscalationTrigger(question)).map(({ question }) => question)).toEqual([]);
 });
 
 it("makes the model decide before it answers", () => {

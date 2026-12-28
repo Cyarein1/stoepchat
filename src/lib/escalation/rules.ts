@@ -8,12 +8,15 @@ import { isiZuluRules } from "./isizulu-rules";
  * hand over, because an unnecessary handover costs the owner a minute, while a
  * wrong promise about money costs trust.
  */
-export type EscalationTrigger = "complaint" | "money" | "person";
+export type EscalationTrigger = "complaint" | "money" | "person" | "lost_item";
 
 const APPOINTMENT = "(?:booking|appointment|slot|session|reservation|time|date)s?";
 
 // Words for something that went wrong, in any trade.
 const FAULT = "(?:scratch\\w*|dent\\w*|mark|stain\\w*|crack\\w*|leak\\w*|nois[ey]\\w*|smell\\w*|pain\\w*|sore|rash|burn\\w*|broken|damag\\w*|missing|fault\\w*|problem|issue)";
+
+// Leaving the car itself is normal. Leaving the car keys behind is not.
+const NOT_THE_CAR = "(?!(?:\\w+ )?(?:car|bakkie|vehicle|truck|van|bike|motorbike|taxi)\\b(?!'s)(?! ?(?:keys?|seat|radio|papers|licen[cs]e)))";
 
 const rules: { trigger: EscalationTrigger; patterns: RegExp[] }[] = [
   {
@@ -84,6 +87,23 @@ const rules: { trigger: EscalationTrigger; patterns: RegExp[] }[] = [
       /\b(?:a|any) human\b|\bhuman (?:please|being|agent)\b/,
       /\b(?:call|phone|ring|contact|whatsapp) me\b/,
       /\b(?:get|want|need|give me|put me through to) (?:the |a |your )?(?:manager|owner|boss|supervisor)\b/,
+    ],
+  },
+  {
+    // The bot may know the rule about belongings, but only a person can go and look.
+    // "Can I leave my things in the car?" is a question about the rule, so that is not in here.
+    trigger: "lost_item",
+    patterns: [
+      new RegExp(`\\b(?:left|forgot(?:ten)?) (?:my|our|his|her|a|an|some) ${NOT_THE_CAR}(?!.{0,40}\\bat home\\b)`),
+      /\b(?:left|forgot(?:ten)?) (?:it|them|something|stuff|things) (?:there|behind|(?:in|inside|on|at) (?:the|your|my))\b/,
+      /\bleft (?:\w+ ){1,3}behind\b|\blost property\b|\blost (?:and|&|n) found\b/,
+      /\blost (?:my|our|his|her|a|an) .{1,30}\b(?:there|(?:in|at) (?:the car|my car|your))\b/,
+      new RegExp(`\\b(?:did|have|has) (?:you|u|anyone|anybody|someone|somebody|the team)(?: \\w+)? (?:find|found|see|seen|pick(?:ed)? up) (?:my|our|his|her) ${NOT_THE_CAR}`),
+      new RegExp(`\\bmy ${NOT_THE_CAR}(?:\\w+ ){1,3}(?:still |maybe |probably )?(?:in|inside|at) (?:the|my|your) (?:car|bakkie|office|shop|salon|workshop|place|reception|waiting room)\\b(?=.{0,30}\\b(?:keep|check|look|find|fetch|collect)\\b)`),
+      new RegExp(`\\bmy ${NOT_THE_CAR}(?:\\w+ ){1,3}(?:(?:was|were|is|are|got|has been|may have been|might have been|must have been) left|(?:is|are) still with you|fell out)\\b`),
+      // "Check for my wallet in the car", but not "check my brakes"
+      new RegExp(`\\b(?:look(?:ing)?|check|search|watch|keep an eye) (?:out )?(?:for|if|on) my ${NOT_THE_CAR}.{1,40}\\b(?:in|inside|under|at) (?:the|my|your)\\b`),
+      /\b(?:gone|missing|disappeared) from (?:my|the|your) (?:car|bakkie|boot|cubby ?hole|bag|office|shop|salon|waiting room)\b/,
     ],
   },
 ];

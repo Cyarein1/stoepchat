@@ -52,4 +52,15 @@ export const isiZuluRules: { trigger: EscalationTrigger; patterns: RegExp[] }[] 
       /\b(?:ni|u)?ngishayel\w* (?:u?cingo|ifoni)|\b(?:ni|u)?ngi(?:fonel|thint)/, // call me
     ],
   },
+  {
+    trigger: "lost_item",
+    patterns: [
+      /\bngi\w{0,3}shiy(?:e|ile)\b(?! (?:i-?)?(?:moto|bakkie)\b)/, // I left something, but not the car itself
+      /\bngi(?:khohl(?:we|iwe|elwe)|libele) (?!uku|ngas|isikhathi|usuku)/, // I forgot something, but not a time
+      /\bngi\w{0,3}lahl(?:e|ekelwe)\b.{0,40}\b(?:kini|kwenu|lapho|khona|emotweni|egalaji|esitolo|esaluni)\b/, // I lost something at your place
+      /\b(?:i|u|si|li|ku|zi|a|ba|be)?(?:sa)?sele\b.{0,20}\b(?:kini|kwenu|lapho|khona|emotweni|egalaji|esitolo|esaluni)\b/, // it was left at your place
+      /\b\w*(?:bhekele|fune?le|gcinele)\b.{0,25}\b(?:sami|yami|wami|lami|zami|bami)\b(?!.{0,5}\bimoto\b)/, // look for, or keep, my ...
+      /\bni(?:sho|wu|si|yi|lu|zi)?thol(?:e|ile)\b.{0,30}\b(?:sami|yami|wami|lami|zami|bami|kwami)\b/, // did you find my
+    ],
+  },
 ];
